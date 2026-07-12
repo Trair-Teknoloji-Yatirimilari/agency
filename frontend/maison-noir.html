@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MAISON NOIR — Model &amp; Talent Management</title>
+<script>document.documentElement.className='js';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --noir:#0a0a0a; --ink:#121212; --cream:#f4f1ea; --cream-2:#dcd8cd;
+    --gold:#c7a15b; --gold-soft:#d8bd88; --muted:#847f75;
+    --line:rgba(244,241,234,.13);
+    --serif:'Cormorant Garamond',serif; --sans:'Inter',system-ui,sans-serif;
+    --ease:cubic-bezier(.19,1,.22,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--noir);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:auto}
+  .js body{cursor:none}
+  a{color:inherit;text-decoration:none}
+  .js a{cursor:none}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  .wrap{max-width:1340px;margin:0 auto;padding:0 44px}
+  .eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:500}
+
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:9600}
+  .flicker{position:fixed;inset:0;z-index:8000;pointer-events:none;background:rgba(255,255,255,.012);animation:flick 5s steps(2) infinite}
+  @keyframes flick{0%,100%{opacity:.35}50%{opacity:.85}}
+  .vignette{position:fixed;inset:0;z-index:8001;pointer-events:none;box-shadow:inset 0 0 240px 70px rgba(0,0,0,.82)}
+
+  /* cursor */
+  .cur-dot,.cur-ring{display:none}
+  .js .cur-dot,.js .cur-ring{display:flex;align-items:center;justify-content:center;position:fixed;top:0;left:0;z-index:9500;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+  .cur-dot{width:5px;height:5px;background:var(--cream);mix-blend-mode:difference}
+  .cur-ring{width:40px;height:40px;border:1px solid rgba(244,241,234,.5);transition:width .35s var(--ease),height .35s var(--ease),background .35s,border-color .35s}
+  .cur-ring .lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--noir);opacity:0;transition:opacity .3s;font-weight:500}
+  .cur-ring.hov{width:76px;height:76px;background:var(--cream);border-color:transparent}
+  .cur-ring.hov .lbl{opacity:1}
+  @media(hover:none){.js .cur-dot,.js .cur-ring{display:none}.js body,.js a{cursor:auto}}
+
+  /* preloader — pure CSS removal */
+  #loader{position:fixed;inset:0;z-index:10000;background:var(--noir);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;animation:loaderOut 1.1s var(--ease) 2.5s forwards}
+  @keyframes loaderOut{to{transform:translateY(-100%);visibility:hidden;pointer-events:none}}
+  #loader .l-brand{font-family:var(--serif);font-size:clamp(42px,9vw,120px);font-weight:500;letter-spacing:.14em;display:flex;gap:.28em;overflow:hidden}
+  #loader .l-brand span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) .2s forwards}
+  #loader .l-brand span:nth-child(2){animation-delay:.34s;color:var(--gold)}
+  #loader .l-sub{font-size:11px;letter-spacing:.46em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadein .8s ease .8s forwards}
+  #loader .l-line{position:absolute;bottom:0;left:0;height:2px;width:0;background:var(--gold);animation:fill 2.3s ease forwards}
+  @keyframes fill{to{width:100%}}
+  @keyframes rise{to{transform:translateY(0)}}
+  @keyframes fadein{to{opacity:1}}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;width:100%;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:28px 44px;transition:padding .4s,background .4s,border-color .4s;border-bottom:1px solid transparent}
+  .js nav{opacity:0;animation:fadein .9s ease 2.8s forwards}
+  nav.scrolled{padding:16px 44px;background:rgba(10,10,10,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .logo{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.18em;display:inline-block}
+  .logo span{color:var(--gold)}
+  .nav-links{display:flex;gap:40px;align-items:center}
+  .nav-links a{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.82;transition:opacity .3s,color .3s;display:inline-block}
+  .nav-links a:hover{opacity:1;color:var(--gold-soft)}
+  .nav-cta{border:1px solid var(--line);padding:11px 24px;border-radius:40px;transition:all .35s}
+  .nav-cta:hover{background:var(--cream);color:var(--noir);border-color:var(--cream)}
+  .lang{background:none;border:1px solid var(--line);color:var(--cream);font-family:var(--sans);font-size:11px;letter-spacing:.14em;padding:8px 15px;border-radius:30px;cursor:pointer;transition:.3s}
+  .lang:hover{border-color:var(--gold);color:var(--gold-soft)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+  .burger span{width:26px;height:1.5px;background:var(--cream);transition:.3s}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  .hero-media{position:absolute;inset:0;z-index:0;will-change:transform;background:#181818}
+  .hero-media img,.hero-media video{position:absolute;inset:0;width:100%;height:122%;object-fit:cover;filter:grayscale(1) brightness(.48) contrast(1.08)}
+  .hero-media img{transform:scale(1.14);animation:kenburns 22s ease-out forwards}
+  .hero-media video{opacity:0;transition:opacity 1.5s ease}
+  .hero-media video.on{opacity:1}
+  @keyframes kenburns{0%{transform:scale(1.14) translate(2%,-1%)}100%{transform:scale(1) translate(-2%,1.5%)}}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.94),rgba(10,10,10,.5) 46%,rgba(10,10,10,.18))}
+  .hero-inner{position:relative;z-index:2;width:100%}
+  .hero .meta{position:absolute;right:44px;top:50%;transform:translateY(-50%);z-index:2;text-align:right;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:2.4;opacity:0}
+  .js .hero .meta{animation:fadein 1.2s ease 3.1s forwards}
+  .hero .meta b{color:var(--cream-2);font-weight:400}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(54px,10.5vw,164px);line-height:.92;letter-spacing:.01em;margin:20px 0 10px}
+  .hero h1 .ln{display:block}
+  .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top}
+  .hero h1 .w i{display:inline-block;font-style:normal}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .js .hero h1 .w i{transform:translateY(112%);animation:rise 1.05s var(--ease) forwards}
+  .hero .lede{max-width:460px;font-size:16px;color:var(--cream-2);margin-top:24px}
+  .js .hero .eyebrow{opacity:0;animation:fadein 1s ease 2.6s forwards}
+  .js .hero .lede{opacity:0;animation:fadein 1.2s ease 3.1s forwards}
+  .scrollcue{position:absolute;bottom:36px;left:44px;z-index:2;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+  .js .scrollcue{opacity:0;animation:fadein 1s ease 3.3s forwards}
+  .scrollcue .bar{width:48px;height:1px;background:var(--muted);position:relative;overflow:hidden}
+  .scrollcue .bar::after{content:"";position:absolute;inset:0;background:var(--gold);animation:sweep 2.4s ease-in-out infinite}
+  @keyframes sweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+  /* marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;overflow:hidden;white-space:nowrap;background:var(--ink)}
+  .marquee-track{display:inline-flex;gap:64px;animation:scroll 28s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:var(--serif);font-size:26px;letter-spacing:.12em;color:var(--muted);font-style:italic}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{position:relative}
+  .pad{padding:140px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;flex-wrap:wrap;gap:20px}
+  .sec-head .idx{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:500;margin-bottom:14px}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(36px,5vw,68px);font-weight:500;line-height:1}
+  .sec-head p{max-width:340px;color:var(--muted);font-size:15px}
+
+  .reveal{transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .js .reveal{opacity:0;transform:translateY(42px)}
+  .js .reveal.in{opacity:1;transform:none}
+  .clip{transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
+  .js .clip{clip-path:inset(0 0 100% 0)}
+  .js .clip.in{clip-path:inset(0 0 0% 0)}
+
+  /* intro statement */
+  .statement{padding:150px 0}
+  .statement p{font-family:var(--serif);font-size:clamp(26px,3.4vw,50px);font-weight:400;line-height:1.4;max-width:1000px}
+  .statement p b{color:var(--cream);font-weight:400}
+  .statement p .dim{color:var(--muted)}
+
+  /* spotlight */
+  .spotlight{padding:60px 0 140px}
+  .spot-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:0;align-items:center}
+  .spot-img{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+  .spot-img img{filter:grayscale(1) contrast(1.04);transform:scale(1.04);transition:transform 1.2s var(--ease),filter .8s}
+  .spot-img:hover img{filter:grayscale(0);transform:scale(1.09)}
+  .spot-txt{padding-left:64px}
+  .spot-txt .idx{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:18px}
+  .spot-txt h2{font-family:var(--serif);font-size:clamp(44px,6vw,96px);font-weight:500;line-height:.95;margin-bottom:24px}
+  .spot-txt .facts{display:flex;gap:40px;margin:30px 0 26px;flex-wrap:wrap}
+  .spot-txt .facts div small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .spot-txt .facts div b{font-family:var(--serif);font-size:26px;font-weight:500}
+  .spot-txt p{color:var(--cream-2);max-width:400px;font-size:15px}
+
+  /* models grid */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--ink)}
+  .card .card-img{position:absolute;inset:0;overflow:hidden}
+  .card img{filter:grayscale(1) contrast(1.02);transform:scale(1.02);transition:filter .6s,transform .9s var(--ease)}
+  .card:hover img{filter:grayscale(0);transform:scale(1.09)}
+  .card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.86),transparent 55%)}
+  .card .num{position:absolute;top:16px;left:18px;z-index:2;font-size:11px;letter-spacing:.2em;color:var(--cream-2);opacity:.7}
+  .card-meta{position:absolute;left:20px;bottom:18px;z-index:2;transform:translateY(12px);opacity:.85;transition:.5s var(--ease)}
+  .card:hover .card-meta{transform:translateY(0);opacity:1}
+  .card-meta h3{font-family:var(--serif);font-size:25px;font-weight:500;letter-spacing:.03em}
+  .card-meta small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+
+  /* horizontal gallery */
+  .hgallery{height:340vh;position:relative}
+  .hgallery .sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+  .hgallery .h-head{padding:0 44px;margin-bottom:34px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px}
+  .hgallery .h-head .idx{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:12px}
+  .hgallery .h-head h2{font-family:var(--serif);font-size:clamp(36px,5vw,68px);font-weight:500;line-height:1}
+  .hgallery .h-head p{color:var(--muted);font-size:14px;max-width:280px}
+  .htrack{display:flex;gap:24px;padding:0 44px;will-change:transform}
+  .hslide{position:relative;flex:0 0 auto;width:min(56vw,660px);height:60vh;overflow:hidden;background:var(--ink)}
+  .hslide img{filter:grayscale(.35) contrast(1.03);transition:transform 1s var(--ease)}
+  .hslide:hover img{transform:scale(1.05)}
+  .hslide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.72),transparent 60%)}
+  .hslide .cap{position:absolute;left:28px;bottom:26px;z-index:2}
+  .hslide .cap h3{font-family:var(--serif);font-size:31px;font-weight:500}
+  .hslide .cap small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+
+  /* divisions */
+  .divisions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .division{position:relative;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:flex-end;padding:30px}
+  .division img{position:absolute;inset:0;filter:grayscale(1) brightness(.58);transition:.8s var(--ease);z-index:0}
+  .division:hover img{filter:grayscale(0) brightness(.72);transform:scale(1.06)}
+  .division .d-label{position:relative;z-index:2}
+  .division span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .division h3{font-family:var(--serif);font-size:40px;font-weight:500}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:72px 0}
+  .stat h4{font-family:var(--serif);font-size:clamp(44px,6vw,76px);font-weight:500}
+  .stat p{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .stat h4 em{color:var(--gold);font-style:normal}
+
+  /* band */
+  .band{position:relative;height:82vh;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+  .band .band-media{position:absolute;inset:-20% 0;z-index:0;will-change:transform;background:#141414}
+  .band img{filter:grayscale(1) brightness(.36);height:100%}
+  .band .band-inner{position:relative;z-index:2;max-width:660px;padding:0 24px}
+  .band blockquote{font-family:var(--serif);font-size:clamp(28px,4vw,52px);font-style:italic;font-weight:400;line-height:1.25}
+
+  /* press */
+  .press{padding:110px 0;border-bottom:1px solid var(--line)}
+  .press .p-head{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:44px}
+  .press .p-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:36px}
+  .press .p-row span{font-family:var(--serif);font-size:clamp(22px,3vw,38px);letter-spacing:.06em;color:var(--cream-2);opacity:.55;transition:opacity .4s,color .4s}
+  .press .p-row span:hover{opacity:1;color:var(--gold-soft)}
+
+  /* scout form */
+  .scout{padding:140px 0}
+  .scout .grid2{display:grid;grid-template-columns:1fr 1fr;gap:74px;align-items:center}
+  .scout .idx{font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:14px}
+  .scout h2{font-family:var(--serif);font-size:clamp(40px,6vw,88px);font-weight:500;line-height:.96;margin-bottom:24px}
+  .scout .intro p{color:var(--muted);max-width:380px;font-size:15px}
+  form .row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  form .field{margin-bottom:28px}
+  form label{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  form input,form select{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--cream);font-family:var(--sans);font-size:15px;padding:11px 0;transition:border-color .3s}
+  form input::placeholder{color:#5c584f}
+  form input:focus,form select:focus{outline:none;border-color:var(--gold)}
+  form select option{background:var(--noir)}
+  form .btn{margin-top:8px;cursor:pointer}
+
+  .btn{display:inline-block;background:var(--cream);color:var(--noir);padding:18px 46px;border-radius:44px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;transition:.4s;border:1px solid var(--cream)}
+  .btn:hover{background:transparent;color:var(--cream)}
+  .btn.ghost{background:transparent;color:var(--cream);margin-left:14px}
+  .btn.ghost:hover{background:var(--cream);color:var(--noir)}
+
+  .cta{text-align:center;padding:160px 0}
+  .cta h2{font-family:var(--serif);font-size:clamp(42px,7vw,104px);font-weight:500;line-height:1;margin:22px 0 32px}
+
+  footer{border-top:1px solid var(--line);padding:74px 0 42px}
+  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px;margin-bottom:54px}
+  .foot-col h5{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+  .foot-col a{display:block;font-size:14px;opacity:.8;margin-bottom:10px;transition:.3s}
+  .foot-col a:hover{opacity:1;color:var(--gold-soft)}
+  .foot-news{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;max-width:260px}
+  .foot-news input{background:transparent;border:none;color:var(--cream);font-size:13px;flex:1}
+  .foot-news input:focus{outline:none}
+  .foot-news button{background:none;border:none;color:var(--gold);font-size:18px;cursor:pointer}
+  .foot-logo{font-family:var(--serif);font-size:clamp(64px,13vw,158px);font-weight:600;letter-spacing:.04em;line-height:1;opacity:.13;text-align:center;margin-top:10px}
+  .foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:22px}
+
+  @media(max-width:960px){
+    .grid{grid-template-columns:repeat(2,1fr)}.divisions{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:44px 30px}
+    .scout .grid2{grid-template-columns:1fr;gap:44px}.spot-grid{grid-template-columns:1fr}.spot-txt{padding-left:0;padding-top:40px}.hero .meta{display:none}
+  }
+  @media(max-width:720px){
+    .wrap{padding:0 22px}nav{padding:20px 22px}nav.scrolled{padding:14px 22px}
+    .nav-links{position:fixed;inset:0;background:var(--noir);flex-direction:column;justify-content:center;gap:30px;transform:translateX(100%);transition:.5s;z-index:90}
+    .nav-links.open{transform:none}.nav-links a{font-size:16px}.burger{display:flex;z-index:100}
+    .scrollcue{left:22px}.pad{padding:96px 0}.statement{padding:100px 0}
+    .hgallery{height:auto}.hgallery .sticky{position:static;height:auto;padding:96px 0}
+    .htrack{overflow-x:auto;transform:none!important;padding-bottom:16px;-webkit-overflow-scrolling:touch}
+    .hslide{width:80vw;height:52vh}form .row{grid-template-columns:1fr}
+    .js body,.js a{cursor:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="flicker"></div>
+<div class="vignette"></div>
+<div class="cur-dot"></div>
+<div class="cur-ring"><span class="lbl">View</span></div>
+
+<!-- PRELOADER -->
+<div id="loader">
+  <div class="l-brand"><span>MAISON</span><span>NOIR</span></div>
+  <div class="l-sub">Model &amp; Talent Management</div>
+  <div class="l-line"></div>
+</div>
+
+<nav id="nav">
+  <div class="logo" data-magnet>MAISON <span>NOIR</span></div>
+  <div class="nav-links" id="navlinks">
+    <a href="#models" data-magnet data-cursor="View">Models</a>
+    <a href="#work" data-magnet data-cursor="View">Campaigns</a>
+    <a href="#divisions" data-magnet data-cursor="View">Divisions</a>
+    <a href="apply.html" class="nav-cta" data-magnet data-cursor="Apply">Get Scouted</a>
+    <button class="lang" id="langBtn" type="button">TR</button>
+  </div>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-media" data-speed="0.22">
+    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80&auto=format&fit=crop" alt="Editorial fashion" />
+    <video id="heroVid" muted loop playsinline preload="auto"
+      poster="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600&q=80&auto=format&fit=crop">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-modeling-in-a-studio-with-a-blue-background-39880-large.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="meta">
+    <div>Est. <b>2014</b></div>
+    <div>New York · Milan · <b>Istanbul</b></div>
+    <div>Women · Men · <b>New Faces</b></div>
+  </div>
+  <div class="hero-inner wrap">
+    <p class="eyebrow">International Model &amp; Talent Management</p>
+    <h1>
+      <span class="ln"><span class="w"><i style="animation-delay:2.6s">Faces</i></span> <span class="w"><i style="animation-delay:2.68s">that</i></span></span>
+      <span class="ln"><span class="w"><i style="animation-delay:2.78s">define</i></span> <span class="w"><i style="animation-delay:2.88s"><em>an era.</em></i></span></span>
+    </h1>
+    <p class="lede">A boutique agency representing distinctive talent across fashion, editorial, runway and campaign — from first scout to global cover.</p>
+  </div>
+  <div class="scrollcue"><span class="bar"></span> Scroll to explore</div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Vogue</span><span>Chanel</span><span>Milan Fashion Week</span><span>Dior</span><span>Elle</span><span>Balenciaga</span><span>Harper's Bazaar</span><span>Prada</span>
+    <span>Vogue</span><span>Chanel</span><span>Milan Fashion Week</span><span>Dior</span><span>Elle</span><span>Balenciaga</span><span>Harper's Bazaar</span><span>Prada</span>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap reveal">
+    <p><span class="dim">We are a boutique house built on discretion and taste.</span> <b>We represent faces that carry a story — and we manage careers, not bookings, guiding talent from the first test shoot to the global stage.</b></p>
+  </div>
+</section>
+
+<!-- SPOTLIGHT -->
+<section class="spotlight">
+  <div class="wrap spot-grid">
+    <div class="spot-img clip"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=1000&q=80&auto=format&fit=crop" alt=""></div>
+    <div class="spot-txt reveal">
+      <div class="idx">Face of the Season</div>
+      <h2>Ava<br>Moreau</h2>
+      <div class="facts">
+        <div><small>Height</small><b>178</b></div>
+        <div><small>Division</small><b>Women</b></div>
+        <div><small>Based</small><b>Paris</b></div>
+      </div>
+      <p>From an open call in Istanbul to the cover of three international editions in a single season — Ava embodies the quiet intensity the house is known for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models" class="pad" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="idx">01 — The Board</div><h2>Representation</h2></div><p>A curated selection from our women's, men's and new-faces divisions.</p></div>
+    <div class="grid">
+      <div class="card clip" data-cursor="View"><span class="num">01</span><div class="card-img"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Women · Main</small><h3>Ava M.</h3></div></div>
+      <div class="card clip" style="transition-delay:.08s" data-cursor="View"><span class="num">02</span><div class="card-img"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Men · Main</small><h3>Elias R.</h3></div></div>
+      <div class="card clip" style="transition-delay:.16s" data-cursor="View"><span class="num">03</span><div class="card-img"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Women · Editorial</small><h3>Noor K.</h3></div></div>
+      <div class="card clip" style="transition-delay:.24s" data-cursor="View"><span class="num">04</span><div class="card-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Men · New Faces</small><h3>Marco V.</h3></div></div>
+      <div class="card clip" data-cursor="View"><span class="num">05</span><div class="card-img"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Women · New Faces</small><h3>Lena S.</h3></div></div>
+      <div class="card clip" style="transition-delay:.08s" data-cursor="View"><span class="num">06</span><div class="card-img"><img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Men · Main</small><h3>Theo B.</h3></div></div>
+      <div class="card clip" style="transition-delay:.16s" data-cursor="View"><span class="num">07</span><div class="card-img"><img src="https://images.unsplash.com/photo-1488426862026-3ee7f3f5c6d0?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Women · Runway</small><h3>Iris D.</h3></div></div>
+      <div class="card clip" style="transition-delay:.24s" data-cursor="View"><span class="num">08</span><div class="card-img"><img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Men · Editorial</small><h3>Kai L.</h3></div></div>
+      <div class="card clip" data-cursor="View"><span class="num">09</span><div class="card-img"><img src="https://images.unsplash.com/photo-1488426862026-3ee7f3f5c6d0?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Women · Editorial</small><h3>Mira V.</h3></div></div>
+      <div class="card clip" style="transition-delay:.08s" data-cursor="View"><span class="num">10</span><div class="card-img"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Men · New Faces</small><h3>Luca F.</h3></div></div>
+      <div class="card clip" style="transition-delay:.16s" data-cursor="View"><span class="num">11</span><div class="card-img"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Women · Runway</small><h3>Sofia R.</h3></div></div>
+      <div class="card clip" style="transition-delay:.24s" data-cursor="View"><span class="num">12</span><div class="card-img"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=700&q=80&auto=format&fit=crop" alt=""></div><div class="card-meta"><small>Men · Main</small><h3>Adem Y.</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HORIZONTAL CAMPAIGN GALLERY -->
+<section id="work" class="hgallery">
+  <div class="sticky">
+    <div class="h-head reveal"><div><div class="idx">02 — Archive</div><h2>Selected Campaigns</h2></div><p>Editorials and campaigns from the house archive. Scroll to move through the reel.</p></div>
+    <div class="htrack" id="htrack">
+      <div class="hslide" data-cursor="View"><img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=900&q=80&auto=format&fit=crop" alt=""><div class="cap"><small>Editorial · Paris</small><h3>Nuit Blanche</h3></div></div>
+      <div class="hslide" data-cursor="View"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80&auto=format&fit=crop" alt=""><div class="cap"><small>Campaign · Milan</small><h3>Atelier SS26</h3></div></div>
+      <div class="hslide" data-cursor="View"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=80&auto=format&fit=crop" alt=""><div class="cap"><small>Runway · London</small><h3>Monochrome</h3></div></div>
+      <div class="hslide" data-cursor="View"><img src="https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?w=900&q=80&auto=format&fit=crop" alt=""><div class="cap"><small>Editorial · Tokyo</small><h3>Silent Light</h3></div></div>
+      <div class="hslide" data-cursor="View"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=900&q=80&auto=format&fit=crop" alt=""><div class="cap"><small>Campaign · New York</small><h3>The Board</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section id="divisions" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><div class="idx">03 — Divisions</div><h2>One House</h2></div><p>Specialised representation, tailored management, one house.</p></div>
+    <div class="divisions">
+      <div class="division clip"><img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=800&q=80&auto=format&fit=crop" alt=""><div class="d-label"><span>01</span><h3>Women</h3></div></div>
+      <div class="division clip" style="transition-delay:.1s"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=800&q=80&auto=format&fit=crop" alt=""><div class="d-label"><span>02</span><h3>Men</h3></div></div>
+      <div class="division clip" style="transition-delay:.2s"><img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&q=80&auto=format&fit=crop" alt=""><div class="d-label"><span>03</span><h3>New Faces</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="about" class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><h4><span class="count" data-to="240">240</span><em>+</em></h4><p>Models Represented</p></div>
+    <div class="stat reveal" style="transition-delay:.08s"><h4><span class="count" data-to="18">18</span></h4><p>Countries</p></div>
+    <div class="stat reveal" style="transition-delay:.16s"><h4><span class="count" data-to="95">95</span><em>+</em></h4><p>Global Campaigns</p></div>
+    <div class="stat reveal" style="transition-delay:.24s"><h4><span class="count" data-to="12">12</span></h4><p>Years in Practice</p></div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band">
+  <div class="band-media" data-speed="0.16"><img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1600&q=80&auto=format&fit=crop" alt="" /></div>
+  <div class="band-inner reveal">
+    <p class="eyebrow" style="display:block;margin-bottom:22px">Our Philosophy</p>
+    <blockquote>“We don't chase trends. We build the faces that trends follow.”</blockquote>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press">
+  <div class="wrap">
+    <div class="p-head reveal">As Featured In</div>
+    <div class="p-row reveal">
+      <span>VOGUE</span><span>i-D</span><span>Numéro</span><span>Dazed</span><span>WWD</span><span>L'OFFICIEL</span>
+    </div>
+  </div>
+</section>
+
+<!-- SCOUT FORM -->
+<section id="join" class="scout">
+  <div class="wrap grid2">
+    <div class="intro reveal">
+      <div class="idx">04 — Scouting</div>
+      <h2>Become a<br>face of the house.</h2>
+      <p>We review every submission personally. Share your details and a few recent photographs — our scouting team responds within ten working days.</p>
+      <p style="margin-top:20px"><a href="apply.html" style="color:var(--gold-soft);border-bottom:1px solid var(--line);padding-bottom:3px" data-cursor="Apply">Open the full application form, with photo upload →</a></p>
+    </div>
+    <form class="reveal" id="quickForm">
+      <div class="row">
+        <div class="field"><label>First Name</label><input name="first" type="text" placeholder="Ava" required></div>
+        <div class="field"><label>Last Name</label><input name="last" type="text" placeholder="Moreau" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Email</label><input name="email" type="email" placeholder="you@email.com" required></div>
+        <div class="field"><label>City</label><input name="city" type="text" placeholder="Istanbul"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Division</label>
+          <select name="division"><option>Women</option><option>Men</option><option>New Faces</option><option>Talent</option></select>
+        </div>
+        <div class="field"><label>Height (cm)</label><input name="height" type="text" placeholder="178"></div>
+      </div>
+      <div class="field"><label>Portfolio / Instagram</label><input name="instagram" type="text" placeholder="@yourhandle or link"></div>
+      <button type="submit" class="btn" data-magnet data-cursor="Send">Quick Submit</button>
+    </form>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap reveal">
+    <p class="eyebrow">Bookings &amp; Press</p>
+    <h2>Let's create<br>something iconic.</h2>
+    <a href="#join" class="btn" data-magnet data-cursor="Go">Work With Us</a>
+    <a href="#models" class="btn ghost" data-magnet data-cursor="View">View The Board</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col"><h5>Agency</h5><a href="#models">Models</a><a href="#work">Campaigns</a><a href="#divisions">Divisions</a><a href="#join">Scouting</a></div>
+      <div class="foot-col"><h5>Contact</h5><a href="#">hello@maisonnoir.com</a><a href="#">+1 (212) 000 0000</a><a href="#">Press &amp; Bookings</a></div>
+      <div class="foot-col"><h5>Social</h5><a href="#">Instagram</a><a href="#">LinkedIn</a><a href="#">Behance</a></div>
+      <div class="foot-col"><h5>Newsletter</h5>
+        <div class="foot-news"><input type="email" placeholder="Your email"><button type="button" aria-label="subscribe">→</button></div>
+      </div>
+    </div>
+    <div class="foot-logo">MAISON NOIR</div>
+    <div class="foot-bottom"><span>© 2026 Maison Noir Management. All rights reserved.</span><span><a href="admin.html" style="color:var(--muted);border-bottom:1px solid var(--line)">Studio Login</a> · Design Prototype</span></div>
+  </div>
+</footer>
+
+<script>
+  try{
+    var nav=document.getElementById('nav'), progress=document.getElementById('progress');
+    function onScroll(){
+      nav.classList.toggle('scrolled',scrollY>40);
+      var h=document.documentElement.scrollHeight-innerHeight;
+      progress.style.width=(h>0?(scrollY/h*100):0)+'%';
+    }
+    addEventListener('scroll',onScroll); onScroll();
+
+    var burger=document.getElementById('burger'),links=document.getElementById('navlinks');
+    burger.addEventListener('click',function(){links.classList.toggle('open');});
+    [].forEach.call(links.querySelectorAll('a'),function(a){a.addEventListener('click',function(){links.classList.remove('open');});});
+
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+    [].forEach.call(document.querySelectorAll('.reveal,.clip'),function(el){io.observe(el);});
+
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var el=e.target,to=+el.dataset.to;var n=0;var step=Math.max(1,Math.round(to/60));
+      el.textContent='0';var t=setInterval(function(){n+=step;if(n>=to){n=to;clearInterval(t);}el.textContent=n;},22);cio.unobserve(el);
+    });},{threshold:.6});
+    [].forEach.call(document.querySelectorAll('.count'),function(el){cio.observe(el);});
+
+    var px=[].slice.call(document.querySelectorAll('[data-speed]'));
+    var gal=document.querySelector('.hgallery'), htrack=document.getElementById('htrack');
+    var isMobile=matchMedia('(max-width:720px)').matches;
+    var ticking=false;
+    function effects(){
+      px.forEach(function(el){
+        var r=el.getBoundingClientRect(), sp=+el.dataset.speed;
+        var off=(r.top+r.height/2-innerHeight/2)*sp;
+        el.style.transform='translateY('+(-off)+'px)';
+      });
+      if(gal&&htrack&&!isMobile){
+        var total=gal.offsetHeight-innerHeight;
+        var prog=Math.min(Math.max(-gal.getBoundingClientRect().top/total,0),1);
+        var dist=htrack.scrollWidth-innerWidth+44;
+        htrack.style.transform='translateX('+(-prog*dist)+'px)';
+      }
+      ticking=false;
+    }
+    addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(effects);ticking=true;}});
+    addEventListener('resize',effects); effects();
+
+    /* cursor + label */
+    var dot=document.querySelector('.cur-dot'),ring=document.querySelector('.cur-ring'),lbl=ring.querySelector('.lbl');
+    var mx=0,my=0,rx=0,ry=0;
+    addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+    (function loop(){rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+    [].forEach.call(document.querySelectorAll('[data-cursor],a,.card,.division,.hslide'),function(el){
+      el.addEventListener('mouseenter',function(){ring.classList.add('hov');lbl.textContent=el.getAttribute('data-cursor')||'View';});
+      el.addEventListener('mouseleave',function(){ring.classList.remove('hov');});
+    });
+
+    /* magnetic buttons */
+    [].forEach.call(document.querySelectorAll('[data-magnet]'),function(el){
+      el.addEventListener('mousemove',function(e){
+        var r=el.getBoundingClientRect();
+        var x=(e.clientX-r.left-r.width/2)*.3, y=(e.clientY-r.top-r.height/2)*.4;
+        el.style.transform='translate('+x+'px,'+y+'px)';
+      });
+      el.addEventListener('mouseleave',function(){el.style.transform='';});
+    });
+
+    var v=document.getElementById('heroVid');
+    if(v){setTimeout(function(){var p=v.play();if(p&&p.then)p.then(function(){v.classList.add('on');}).catch(function(){});},2700);}
+
+    /* ---- MODELS: from API (server), fallback to studio localStorage ---- */
+    function renderBoard(list){
+      if(!list||!list.length)return;
+      var grid=document.querySelector('#models .grid');
+      if(!grid)return;
+      grid.innerHTML=list.map(function(m,i){
+        var n=(i+1<10?'0':'')+(i+1);
+        return '<div class="card in" data-cursor="View"><span class="num">'+n+'</span><div class="card-img">'+(m.img?'<img src="'+m.img+'" alt="">':'')+'</div><div class="card-meta"><small>'+(m.div||'')+'</small><h3>'+(m.name||'')+'</h3></div></div>';
+      }).join('');
+    }
+    fetch('/api/models').then(function(r){if(!r.ok)throw 0;return r.json();}).then(renderBoard).catch(function(){
+      try{var s=JSON.parse(localStorage.getItem('mn_store_v1'))||{};if(s.models)renderBoard(s.models);}catch(e){}
+    });
+
+    /* ---- QUICK SCOUT FORM: POST to API, fallback to localStorage ---- */
+    var qf=document.getElementById('quickForm');
+    if(qf){
+      qf.addEventListener('submit',function(e){
+        e.preventDefault();
+        var d={};[].forEach.call(qf.elements,function(el){if(el.name)d[el.name]=el.value;});
+        fetch('/api/applications',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:d,photos:{}})})
+          .then(function(r){if(!r.ok)throw 0;})
+          .catch(function(){
+            try{var st=JSON.parse(localStorage.getItem('mn_store_v1'))||{};if(!st.applications)st.applications=[];
+              st.applications.unshift({id:'app_'+Date.now(),ts:Date.now(),status:'new',photos:{},data:d});
+              localStorage.setItem('mn_store_v1',JSON.stringify(st));}catch(err){}
+          });
+        qf.querySelector('.btn').textContent='Received — thank you';
+      });
+    }
+  }catch(err){}
+</script>
+
+<script>
+/* ---------- LANGUAGE (TR / EN) ---------- */
+(function(){
+  var LKEY='mn_lang';
+  var T={
+    "Models":"Modeller","Campaigns":"Kampanyalar","Divisions":"Bölümler","Get Scouted":"Keşfedil",
+    "International Model & Talent Management":"Uluslararası Model & Yetenek Ajansı",
+    "Scroll to explore":"Keşfetmek için kaydırın",
+    "A boutique agency representing distinctive talent across fashion, editorial, runway and campaign — from first scout to global cover.":"Moda, editoryal, defile ve kampanya alanlarında özgün yetenekleri temsil eden butik bir ajans — ilk keşiften global kapağa.",
+    "Est.":"Kuruluş","Women · Men ·":"Kadın · Erkek ·","New Faces":"Yeni Yüzler",
+    "01 — The Board":"01 — Kadro","Representation":"Temsil",
+    "A curated selection from our women's, men's and new-faces divisions.":"Kadın, erkek ve yeni yüzler bölümlerinden özenle seçilmiş bir kadro.",
+    "Face of the Season":"Sezonun Yüzü","Height":"Boy","Division":"Bölüm","Based":"Yer","Women":"Kadın","Men":"Erkek",
+    "From an open call in Istanbul to the cover of three international editions in a single season — Ava embodies the quiet intensity the house is known for.":"İstanbul’daki bir açık çağrıdan tek sezonda üç uluslararası kapağa — Ava, evin bilinen sessiz yoğunluğunu temsil ediyor.",
+    "02 — Archive":"02 — Arşiv","Selected Campaigns":"Seçili Kampanyalar",
+    "Editorials and campaigns from the house archive. Scroll to move through the reel.":"Ev arşivinden editoryaller ve kampanyalar. Rulodan geçmek için kaydırın.",
+    "Editorial · Paris":"Editoryal · Paris","Campaign · Milan":"Kampanya · Milano","Runway · London":"Defile · Londra","Editorial · Tokyo":"Editoryal · Tokyo","Campaign · New York":"Kampanya · New York",
+    "03 — Divisions":"03 — Bölümler","One House":"Tek Ev",
+    "Specialised representation, tailored management, one house.":"Uzmanlaşmış temsil, kişiye özel yönetim, tek ev.",
+    "Models Represented":"Temsil Edilen Model","Countries":"Ülke","Global Campaigns":"Global Kampanya","Years in Practice":"Yıllık Deneyim",
+    "Our Philosophy":"Felsefemiz",
+    "“We don't chase trends. We build the faces that trends follow.”":"“Trendlerin peşinden koşmayız. Trendlerin izlediği yüzleri biz yaratırız.”",
+    "As Featured In":"Yer Aldığımız Yayınlar",
+    "04 — Scouting":"04 — Keşif","Become a":"Evin bir","face of the house.":"yüzü ol.",
+    "We review every submission personally. Share your details and a few recent photographs — our scouting team responds within ten working days.":"Her başvuruyu bizzat inceliyoruz. Bilgilerini ve birkaç güncel fotoğrafını paylaş — keşif ekibimiz on iş günü içinde döner.",
+    "Open the full application form, with photo upload →":"Fotoğraf yüklemeli tam başvuru formunu aç →",
+    "First Name":"Ad","Last Name":"Soyad","Email":"E-posta","City":"Şehir","Height (cm)":"Boy (cm)","Portfolio / Instagram":"Portfolyo / Instagram","Quick Submit":"Hızlı Gönder","Received — thank you":"Alındı — teşekkürler",
+    "Bookings & Press":"Rezervasyon & Basın","Let's create":"İkonik bir şey","something iconic.":"yaratalım.","Work With Us":"Bizimle Çalış","View The Board":"Kadroyu Gör",
+    "Agency":"Ajans","Contact":"İletişim","Social":"Sosyal","Newsletter":"Bülten","Scouting":"Keşif","Press & Bookings":"Basın & Rezervasyon",
+    "© 2026 Maison Noir Management. All rights reserved.":"© 2026 Maison Noir Management. Tüm hakları saklıdır.",
+    "Studio Login":"Studio Girişi","· Design Prototype":"· Tasarım Prototipi"
+  };
+  var nodes=[];
+  (function walk(n){
+    for(var i=0;i<n.childNodes.length;i++){var c=n.childNodes[i];
+      if(c.nodeType===3){if(c.nodeValue.trim())nodes.push(c);}
+      else if(c.nodeType===1 && c.tagName!=='SCRIPT' && c.tagName!=='STYLE'
+        && !(c.classList&&c.classList.contains('marquee-track'))
+        && !(c.classList&&c.classList.contains('hero')&&false)) walk(c);
+    }
+  })(document.body);
+  nodes.forEach(function(t){t._o=t.nodeValue;});
+
+  var heroH1=document.querySelector('.hero h1'), stmt=document.querySelector('.statement p');
+  var heroEN=heroH1?heroH1.innerHTML:'', stmtEN=stmt?stmt.innerHTML:'';
+  var heroTR='Bir çağı tanımlayan<br><em>yüzler.</em>';
+  var stmtTR='<span class="dim">Zevk ve gizlilik üzerine kurulu butik bir eviz.</span> <b>Bir hikâye taşıyan yüzleri temsil ediyoruz — rezervasyon değil, kariyer yönetiyoruz; ilk deneme çekiminden dünya sahnesine.</b>';
+
+  function setLang(l){
+    nodes.forEach(function(t){
+      var key=t._o.trim();
+      if(l==='tr' && T[key]!=null) t.nodeValue=t._o.replace(key,T[key]);
+      else t.nodeValue=t._o;
+    });
+    if(heroH1) heroH1.innerHTML = l==='tr'?heroTR:heroEN;
+    if(stmt) stmt.innerHTML = l==='tr'?stmtTR:stmtEN;
+    [].forEach.call(document.querySelectorAll('.hero h1 .w i'),function(i){i.style.animation='none';i.style.transform='none';});
+    document.documentElement.lang=l;
+    var b=document.getElementById('langBtn'); if(b) b.textContent = l==='tr'?'EN':'TR';
+    try{localStorage.setItem(LKEY,l);}catch(e){}
+  }
+  var cur='en', btn=document.getElementById('langBtn');
+  if(btn) btn.addEventListener('click',function(){cur=cur==='en'?'tr':'en';setLang(cur);});
+  try{ if(localStorage.getItem(LKEY)==='tr'){cur='tr';setTimeout(function(){setLang('tr');},60);} }catch(e){}
+})();
+</script>
+</body>
+</html>
